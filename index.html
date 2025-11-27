@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Application Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Background image */
+            background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .container {
+            width: 700px; /* fixed width */
+            margin: 30px; /* top-left alignment */
+            background: rgba(255, 255, 255, 0.95); /* semi-transparent */
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.25);
+        }
+
+        h1 {
+            text-align: center;
+            color: rgb(75, 23, 23);
+            margin-bottom: 25px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-row label {
+            width: 180px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .form-row input, 
+        .form-row select, 
+        .form-row textarea {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hover: brown */
+        .form-row input:hover,
+        .form-row select:hover,
+        .form-row textarea:hover {
+            border-color: #8B4513; /* brown */
+            box-shadow: 0 0 5px rgba(139,69,19,0.5); /* brown shadow */
+        }
+
+        /* Focus/fill: red */
+        .form-row input:focus, 
+        .form-row select:focus, 
+        .form-row textarea:focus {
+            border-color: #FF0000; /* red */
+            outline: none;
+            box-shadow: 0 0 8px rgba(255,0,0,0.5); /* red shadow */
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: #f5f5f5;
+            transition: all 0.3s;
+        }
+
+        .skill-item:hover {
+            background: #e0e0e0;
+        }
+
+        .skill-item input {
+            margin-right: 6px;
+        }
+
+        button {
+            width: 20%;
+            display: block;
+            margin: 25px 0 0 0; /* left aligned */
+            padding: 14px;
+            background: #6a11cb;
+            color: white;
+            border: none;
+            font-size: 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #501199;
+            box-shadow: 0 7px 20px rgba(0,0,0,0.4);
+            transform: translateY(-2px);
+        }
+
+        .response-message {
+            display: none;
+            width: 600px;
+            margin: 50px 0 0 30px; /* left align */
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            font-weight: bold;
+            font-size: 22px;
+            text-align: center;
+            padding: 50px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                width: 90%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .form-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .form-row label {
+                width: 100%;
+            }
+
+            button {
+                width: 70%;
+            }
+
+            .skills-container {
+                justify-content: flex-start;
+            }
+
+            .response-message {
+                width: 90%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 15px;
+            }
+
+            button {
+                width: 90%;
+            }
+
+            .response-message {
+                font-size: 20px;
+                padding: 40px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="formContainer">
+    <h1><b><u>JOB APPLICATION FORM</u></b></h1>
+    <form id="jobForm">
+
+        <div class="form-row">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" required>
+        </div>
+
+        <div class="form-row">
+            <label for="email">Email:</label>
+            <input type="email" id="email" required>
+        </div>
+
+        <div class="form-row">
+            <label for="phone">Phone Number:</label>
+            <input type="text" id="phone" required>
+        </div>
+
+        <div class="form-row">
+            <label for="position">Position:</label>
+            <select id="position" required>
+                <option value="">Select Position</option>
+                <option value="web">Web Developer</option>
+                <option value="graphic">Graphic Designer</option>
+                <option value="accountant">Accountant</option>
+                <option value="marketing">Marketing Manager</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <label>Skills:</label>
+            <div class="skills-container" id="skillsContainer"></div>
+        </div>
+
+        <div class="form-row">
+            <label for="experience">Experience (years):</label>
+            <input type="number" id="experience" min="0" required>
+        </div>
+
+        <div class="form-row">
+            <label for="salary">Salary Expectation:</label>
+            <input type="text" id="salary">
+        </div>
+
+        <div class="form-row">
+            <label for="source">How did you hear about this job?</label>
+            <select id="source" required>
+                <option value="">Select Source</option>
+                <option>Website</option>
+                <option>Friend / Reference</option>
+                <option>Social Media</option>
+                <option>Job Portal</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <label for="reference">Reference (if any):</label>
+            <input type="text" id="reference">
+        </div>
+
+        <div class="form-row">
+            <label for="portfolio">Portfolio / Social Profile (link):</label>
+            <input type="url" id="portfolio" placeholder="https://example.com" required>
+        </div>
+
+        <div class="form-row">
+            <label for="resume">Upload Resume:</label>
+            <input type="file" id="resume" required>
+        </div>
+
+        <div class="form-row">
+            <label for="message">Why hire you?</label>
+            <textarea id="message" rows="4" maxlength="150"></textarea>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<div class="response-message" id="responseDiv">
+    Your response has been saved. You will get notified soon.
+</div>
+
+<script>
+const positionSkills = {
+    web: ["HTML", "CSS", "JavaScript", "React", "Node.js"],
+    graphic: ["Photoshop", "Illustrator", "Figma", "UI/UX Design"],
+    accountant: ["Excel", "QuickBooks", "Tally", "Accounting Principles"],
+    marketing: ["SEO", "Content Writing", "Social Media", "Analytics"]
+};
+
+const positionSelect = document.getElementById("position");
+const skillsContainer = document.getElementById("skillsContainer");
+
+positionSelect.addEventListener("change", function() {
+    const selected = this.value;
+    skillsContainer.innerHTML = "";
+    if (positionSkills[selected]) {
+        positionSkills[selected].forEach(skill => {
+            const div = document.createElement("div");
+            div.className = "skill-item";
+            div.innerHTML = `<input type="checkbox" value="${skill}"><span>${skill}</span>`;
+            skillsContainer.appendChild(div);
+        });
+    }
+});
+
+document.getElementById("jobForm").addEventListener("submit", function(event){
+    event.preventDefault();
+
+    let resume = document.getElementById("resume").files[0];
+    const allowedTypes = [
+        "application/pdf",
+        "application/msword",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    ];
+
+    if (!allowedTypes.includes(resume.type)) {
+        alert("Error: Only PDF, DOC, or DOCX files are allowed!");
+        return;
+    }
+
+    alert("Thank you for submitting!");
+    document.getElementById("formContainer").style.display = "none";
+    document.getElementById("responseDiv").style.display = "block";
+});
+</script>
+
+</body>
+</html>
